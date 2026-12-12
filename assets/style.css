@@ -1,0 +1,146 @@
+:root {
+  --ink: #1f1f1f;
+  --muted: #6b6b6b;
+  --line: #e4e2dd;
+  --bg: #fbfaf7;
+  --accent: #3e5a4f;
+  --max: 1100px;
+  font-family: Georgia, "Times New Roman", serif;
+  color: var(--ink);
+  background: var(--bg);
+}
+* { box-sizing: border-box; }
+body { margin: 0; line-height: 1.6; }
+img { max-width: 100%; height: auto; display: block; }
+a { color: var(--accent); }
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible {
+  outline: 3px solid var(--accent); outline-offset: 2px;
+}
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 1rem; top: 1rem; background: #fff; padding: .5rem 1rem; z-index: 10; }
+
+.preview-banner {
+  background: #fff3c4; color: #5a4800; text-align: center;
+  font: 14px/1.4 system-ui, sans-serif; padding: .5rem 1rem;
+}
+
+header.site {
+  max-width: var(--max); margin: 0 auto; padding: 2rem 1.25rem 1rem;
+  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 1rem;
+}
+header.site .name { font-size: 1.6rem; letter-spacing: .02em; text-decoration: none; color: var(--ink); }
+header.site nav ul { list-style: none; display: flex; flex-wrap: wrap; gap: 1.25rem; margin: 0; padding: 0; }
+header.site nav a {
+  font: 15px system-ui, sans-serif; text-decoration: none; color: var(--muted);
+}
+header.site nav a[aria-current="page"], header.site nav a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
+
+main { max-width: var(--max); margin: 0 auto; padding: 1rem 1.25rem 3rem; }
+h1 { font-weight: normal; font-size: 1.9rem; margin: .5rem 0 1.5rem; }
+h2 { font-weight: normal; font-size: 1.35rem; }
+.lede { color: var(--muted); margin-top: -1rem; }
+.sans { font-family: system-ui, sans-serif; }
+
+/* Gallery */
+.gallery { list-style: none; padding: 0; margin: 0; display: grid; gap: 2.5rem 2rem;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
+.gallery a { text-decoration: none; color: inherit; display: block; }
+.gallery .frame { background: #eeece6; aspect-ratio: 4 / 3; overflow: hidden; position: relative; }
+.gallery img { width: 100%; height: 100%; object-fit: cover; transition: opacity .2s; }
+.gallery a:hover img { opacity: .9; }
+.gallery .title { margin: .75rem 0 0; font-size: 1.1rem; }
+.meta { font: 14px/1.5 system-ui, sans-serif; color: var(--muted); margin: .15rem 0 0; }
+.sold { color: #8a2d2d; }
+
+/* Artwork detail */
+.artwork { display: grid; gap: 2rem; grid-template-columns: 1fr; }
+@media (min-width: 760px) { .artwork { grid-template-columns: 3fr 2fr; align-items: start; } }
+.photos { display: grid; gap: 1rem; }
+.photos figure { margin: 0; background: #eeece6; }
+.print-photos { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); margin-top: 2rem; max-width: 820px; }
+.artwork dl { font: 15px/1.5 system-ui, sans-serif; display: grid; grid-template-columns: auto 1fr; gap: .4rem 1.25rem; }
+.artwork dt { color: var(--muted); }
+.artwork dd { margin: 0; }
+.back { font: 14px system-ui, sans-serif; display: inline-block; margin-bottom: 1rem; }
+
+.button {
+  display: inline-block; background: transparent; color: var(--ink); border: 1px solid var(--ink); cursor: pointer;
+  font: 14px system-ui, sans-serif; letter-spacing: .04em; padding: .6rem 1.2rem; text-decoration: none; border-radius: 0;
+  transition: background .15s, color .15s;
+}
+.button:hover { background: var(--ink); color: var(--bg); }
+.button[disabled] { color: var(--muted); border-color: var(--line); background: transparent; cursor: not-allowed; }
+
+/* Tables */
+table { border-collapse: collapse; width: 100%; max-width: 560px; font: 15px system-ui, sans-serif; }
+th, td { text-align: left; padding: .6rem .75rem; border-bottom: 1px solid var(--line); }
+th { font-weight: 600; color: var(--muted); }
+td.price { text-align: right; } th.price { text-align: right; }
+
+/* About */
+.prose { max-width: 640px; font-size: 1.1rem; }
+
+/* Contact */
+form { max-width: 560px; font-family: system-ui, sans-serif; display: grid; gap: 1rem; }
+label { display: grid; gap: .3rem; font-size: 15px; }
+input, textarea { font: inherit; font-size: 16px; padding: .6rem; border: 1px solid #bbb; border-radius: 2px; background: #fff; }
+textarea { min-height: 9rem; }
+.hidden { display: none; }
+.notice { font: 14px system-ui, sans-serif; background: #fff3c4; padding: .6rem .8rem; }
+.status { font: 15px system-ui, sans-serif; }
+.links { font-family: system-ui, sans-serif; }
+
+footer.site { border-top: 1px solid var(--line); max-width: var(--max); margin: 0 auto;
+  padding: 1.5rem 1.25rem 3rem; font: 13px system-ui, sans-serif; color: var(--muted); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Gallery sections: available originals, then sold (prints only) */
+.section-title { margin: 3rem 0 .4rem; font-size: 1.5rem; }
+section:first-of-type .section-title { margin-top: 1rem; }
+.section-note { font: 15px/1.5 system-ui, sans-serif; color: var(--muted); margin: 0 0 1.5rem; max-width: 40rem; }
+.gallery .title { font-weight: normal; }
+.section-title + .gallery { margin-top: 1.25rem; }
+
+/* Ready-made prints in stock (artwork page) */
+ul.stock { list-style: none; padding: 0; margin: 0 0 1.5rem; }
+ul.stock li { display: flex; flex-wrap: wrap; gap: 0.25rem 0.75rem; padding: 0.5rem 0; border-bottom: 1px solid #e6e3de; }
+ul.stock li span:first-child { flex: 1 1 14rem; }
+ul.stock .meta { color: var(--muted); font-size: 0.9em; }
+
+/* Sold originals: the gallery's red dot, plus a small label on the picture */
+.sold { color: #8a2d2d; white-space: nowrap; }
+.sold::before { content: ""; display: inline-block; width: .6em; height: .6em; border-radius: 50%;
+  background: #b0302a; margin-right: .4em; vertical-align: .02em; }
+.sold-tag { position: absolute; top: .65rem; right: .65rem; background: rgba(251, 250, 247, .94);
+  padding: .3rem .6rem; font: 600 11px/1 system-ui, sans-serif; letter-spacing: .12em;
+  text-transform: uppercase; box-shadow: 0 1px 2px rgba(0,0,0,.08); }
+.prints-lead { color: var(--ink); }
+
+/* Phones and tablets */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+header.site nav a { display: inline-block; padding: .65rem 0; }        /* 44px tap targets */
+.back { padding: .6rem 0; margin-bottom: .25rem; }
+.links a { display: inline-block; padding: .35rem 0; }
+.button { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
+@media (hover: none) { .gallery a:hover img { opacity: 1; } }          /* no sticky hover on touch */
+@media (max-width: 600px) {
+  header.site { padding: 1.25rem 1rem .25rem; gap: .25rem; }
+  header.site nav ul { gap: 1.5rem; }
+  main { padding: .5rem 1rem 2.5rem; }
+  h1 { font-size: 1.6rem; margin-bottom: 1rem; }
+  .lede { margin-top: 0; }
+  .gallery { gap: 2rem; }
+  .artwork { gap: 1.25rem; }
+  .button { display: flex; width: 100%; }
+  footer.site { padding: 1.25rem 1rem 2rem; }
+}
+@media (min-width: 600px) and (max-width: 759px) {          /* small tablets */
+  .artwork h1 { margin-top: 0; }
+  table { max-width: none; }
+}
+/* Phones held sideways: keep the whole painting on screen */
+@media (orientation: landscape) and (max-height: 500px) {
+  .photos img { max-height: 85vh; width: auto; margin: 0 auto; }
+}
+/* Tablets and up: keep the painting in view while reading the details */
+@media (min-width: 760px) and (min-height: 600px) { .artwork > .photos { position: sticky; top: 1rem; } }

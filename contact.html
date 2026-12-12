@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en-IE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact | Peggy Daly</title>
+<meta name="description" content="Landscape paintings of Killarney by Peggy Daly, painted in oils from her home in Muckross.">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/site.js" defer></script>
+</head>
+<body data-page="contact">
+<a class="skip" href="#main">Skip to content</a>
+<div id="site-header"></div>
+<main id="main">
+<h1>Contact</h1>
+<p class="prose">To ask about a painting or order a print, send a message below, email, or send a direct message on Instagram.</p>
+<p class="links">Email: <a id="email-link" href="#"></a><br>Instagram: <a id="instagram-link" href="#"></a></p>
+<h2>Send a message</h2>
+<p id="form-notice" class="notice hidden">The message form isn't switched on yet. Please email or message on Instagram for now.</p>
+<form id="contact-form" method="POST">
+  <label>Name <input name="name" autocomplete="name" required></label>
+  <label>Email <input name="email" type="email" autocomplete="email" required></label>
+  <label>Subject <input id="subject" name="subject"></label>
+  <label>Message <textarea name="message" required></textarea></label>
+  <p class="hidden" aria-hidden="true"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+  <p class="meta">Your details are used only to reply to you. See the <a href="privacy.html">privacy notice</a>.</p>
+  <div><button class="button" type="submit">Send message</button></div>
+  <p id="form-status" class="status" role="status" aria-live="polite"></p>
+</form>
+</main>
+<div id="site-footer"></div>
+</body>
+</html>

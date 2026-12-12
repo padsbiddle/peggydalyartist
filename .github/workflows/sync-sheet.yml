@@ -1,0 +1,32 @@
+# Copies the paintings from Peggy's Google Sheet into content.json once an hour.
+# Setup (once): in the GitHub repo, Settings > Secrets and variables > Actions > Variables,
+# add SHEET_CSV_URL = the sheet's "Publish to web" CSV link for the Paintings tab.
+# Run it straight away from the Actions tab > "Sync paintings from sheet" > Run workflow.
+# If the sheet has a mistake, the run fails (GitHub emails you) and the site is left as it was.
+name: Sync paintings from sheet
+
+on:
+  schedule:
+    - cron: "17 * * * *"   # every hour, at 17 minutes past
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Copy sheet into content.json
+        env:
+          SHEET_CSV_URL: ${{ vars.SHEET_CSV_URL }}
+        run: python3 tools/sheet-to-json.py
+      - name: Save the change
+        run: |
+          if git diff --quiet content.json; then echo "No changes."; exit 0; fi
+          git config user.name "sheet-sync"
+          git config user.email "sheet-sync@users.noreply.github.com"
+          git add content.json
+          git commit -m "Update paintings from the sheet"
+          git push
