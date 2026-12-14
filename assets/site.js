@@ -20,7 +20,7 @@ function renderChrome(data, page) {
     : "";
   document.getElementById("site-header").outerHTML = `${banner}
     <header class="site">
-      <a class="name" href="index.html">${esc(data.artist)}</a>
+      <a class="name" href="index.html">${esc(data.artist)}${data.role ? ` <span class="role">${esc(data.role)}</span>` : ""}</a>
       <nav aria-label="Main"><ul>${NAV.map(([href, label]) =>
         `<li><a href="${href}"${href === current ? ' aria-current="page"' : ""}>${label}</a></li>`).join("")}</ul></nav>
     </header>`;

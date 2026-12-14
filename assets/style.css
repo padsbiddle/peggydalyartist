@@ -29,6 +29,7 @@ header.site {
   display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 1rem;
 }
 header.site .name { font-size: 1.6rem; letter-spacing: .02em; text-decoration: none; color: var(--ink); }
+header.site .name .role { color: var(--muted); margin-left: .2em; }
 header.site nav ul { list-style: none; display: flex; flex-wrap: wrap; gap: 1.25rem; margin: 0; padding: 0; }
 header.site nav a {
   font: 15px system-ui, sans-serif; text-decoration: none; color: var(--muted);
