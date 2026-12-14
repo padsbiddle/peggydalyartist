@@ -145,3 +145,7 @@ header.site nav a { display: inline-block; padding: .65rem 0; }        /* 44px t
 }
 /* Tablets and up: keep the painting in view while reading the details */
 @media (min-width: 760px) and (min-height: 600px) { .artwork > .photos { position: sticky; top: 1rem; } }
+@media (max-width: 759px) {                                  /* phones + small tablets: header stays at the top */
+  header.site { position: sticky; top: 0; z-index: 10; background: var(--bg);
+    box-shadow: 0 0 0 100vmax var(--bg), 0 1px 0 100vmax var(--line); clip-path: inset(0 -100vmax -1px); }
+}
